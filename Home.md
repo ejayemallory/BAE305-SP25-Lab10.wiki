@@ -102,8 +102,10 @@ After you have successfully tested your app, add a file named “requirements.tx
 AI Questions Asked Part 1:
 
 ![image](https://github.com/user-attachments/assets/61f35020-5a80-4d5d-b15c-965f1c921032)
+
 AI Questions Asked Part 2:
 
+> Code 2:
 
 
 
