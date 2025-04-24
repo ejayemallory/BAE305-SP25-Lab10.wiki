@@ -97,6 +97,14 @@ After you have successfully tested your app, add a file named “requirements.tx
 
 ### 2. The results obtained for step 2 of this lab are shown in the table below.
 
+![image](https://github.com/user-attachments/assets/4a7c00f4-c883-4e3a-8cbc-fa3143749f1e)
+
+AI Questions Asked Part 1:
+
+![image](https://github.com/user-attachments/assets/61f35020-5a80-4d5d-b15c-965f1c921032)
+AI Questions Asked Part 2:
+
+
 
 
 ### 3. The results obtained for step 3 of this lab are shown in the table below.
