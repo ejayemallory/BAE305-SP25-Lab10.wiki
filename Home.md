@@ -31,8 +31,11 @@ This section deals with the method for obtaining your results. Make sure to be c
 
 When starting Lab 1:
 
-### Step 1
+### Part 1: Map It
+In this section, we will use the pandas Python library to access a .csv file downloaded from USGS.
 
+### Step 1
+Download the file named station.csv from the Canvas assignment and open the file using Excel or Google Sheets to examine its contents.
 
 ### Step 2
 
@@ -66,29 +69,16 @@ When starting Lab 1:
 
 
 # Discussion
-**Other Questions**
 
-**From Step 1:** If you subtract this value from the previously measured, do the resistors fall within their tolerance?
+There were no Discussion Questions in this Lab.
 
-
-
-**From Step 2:** Do the instruments agree with the expected value? Does polarity affect the measurement of the electrolytic capacitor?
-
-
-
-**Discussion 1**: Do the instruments agree with each other? Why?
-
-
-
-**Discussion 2**: Do the instruments agree? Why?
-
-
-**Further Comments**
 
 
 
 
 # Conclusion
+
+This lab helped us understand the power of combining artificial intelligence with Python programming to solve data analysis tasks. By utilizing LLMs to assist in writing functions, filtering large datasets with Pandas, and deploying interactive applications via Streamlit, we gained hands-on experience in developing AI-assisted tools for environmental monitoring. Prompt engineering proved to be a critical skill in guiding AI to produce relevant and accurate code. The final Streamlit app serves as a useful part of this process, allowing us to interactively explore water quality data and visualize contamination trends over time and space. This experience showed the potential of AI to support data-driven decision-making in scientific and engineering contexts.
 
 
 
