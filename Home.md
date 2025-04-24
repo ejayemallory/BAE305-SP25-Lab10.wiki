@@ -17,9 +17,6 @@ In this lab, we explore the use of AI and Python programming by using large lang
 # Test Equipment
 
 
-> Figure 1; Computer running IDE software.
-
-
 
 # Test Procedures
 This section deals with the method for obtaining your results. Make sure to be clear and concise such that a student next year can replicate the laboratory. How did you test the system to get your results.
@@ -92,6 +89,13 @@ After you have successfully tested your app, add a file named “requirements.tx
 
 ### 1. The results obtained for step 1 of this lab are shown in the table below.
 
+I had lots of issues with this step, and eventually I got the map to generate. Unfortunately, now that I am trying to write this report, the map will not show up.
+
+
+![image](https://github.com/user-attachments/assets/e9c9010d-682c-42fd-9c82-ca54a08e4c25)
+
+
+AI Generated Questions:
 
 > Code 1:
 
@@ -139,6 +143,8 @@ get_unique_site_locations(file_path)
 
 
 ### 2. The results obtained for step 2 of this lab are shown in the table below.
+
+I had isses with my graph genertaing and eventually ran out of time for this section of the lab. The information I obtained is pasted below.
 
 ![image](https://github.com/user-attachments/assets/4a7c00f4-c883-4e3a-8cbc-fa3143749f1e)
 
