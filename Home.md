@@ -95,6 +95,7 @@ After you have successfully tested your app, add a file named “requirements.tx
 
 > Code 1:
 
+
 import pandas as pd
 
 def get_unique_site_locations(file_path):
@@ -133,6 +134,9 @@ def get_unique_site_locations(file_path):
 # Example usage:
 file_path = 'station.csv'
 get_unique_site_locations(file_path)
+
+
+
 
 ### 2. The results obtained for step 2 of this lab are shown in the table below.
 
