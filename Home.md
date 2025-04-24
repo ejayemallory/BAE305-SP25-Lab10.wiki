@@ -17,13 +17,8 @@ In this lab, we explore the use of AI and Python programming by using large lang
 # Test Equipment
 
 
-> Figure 1;
+> Figure 1; Computer running IDE software.
 
-
-> Figure 2; 
-
-
-> Figure 3; 
 
 
 # Test Procedures
@@ -38,19 +33,66 @@ In this section, we will use the pandas Python library to access a .csv file dow
 Download the file named station.csv from the Canvas assignment and open the file using Excel or Google Sheets to examine its contents.
 
 ### Step 2
-
+Use your preferred LLM AI to generate a Python function that accesses the database, filters for the names of water quality measurement sites, and displays the location information for all sites without repetition.
 
 ### Step 3
+Use your preferred LLM AI to create a map that pinpoints the location of every station in the database.
+
+### Part 2: What’s normal
+In this section, you will access a different database containing information on the results of various water quality tests. The goal is to work with a large dataset and extract specific, relevant information.
+
+### Step 1: 
+Download the file named narrowresult.csv from the Canvas assignment and open the file using Excel or Google Sheets to examine its contents
+
+### Step 2:
+Use your preferred LLM AI to generate a Python function that accesses the database, filters for a desired water quality characteristic, and plots the results. Each site should be represented as a separate line with a different color, where the Y-axis represents the measured values and the X-axis represents time.
+
+### Step 3:
+Ask the LLM AI to modify the code such that you can ask for two characteristics at the same time.
 
 
-### Step 4
+### Part 3: Streamlit
+In this section your goal is to develop a Streamlit app that allows the user to upload both databases used in Part 1 and 2, to search for a contaminant in the databases. Once a contaminant has been selected you should be able to define the range of values and dates that you want to show. After modifying the ranges, update the map showing the location of the stations with the contaminant within that range and measured during the time frame. It should also show you a trend over time of the contaminant in all the stations shown.
 
 
+### Step 1: Set up your Streamlit environment.
+
+a.	Open your GitHub account and leave the tab open.
+b.	Go to streamlit.io. You can look around their website to learn more about the app generation and deployment framework. They even have some templates that can help you start developing an app.
+c.	Click the Free link on the top right corner of the site to access the sign-in page.
+d.	You can sign in with Google, GitHub, or using your email. I suggest using GitHub so you can link to your GitHub account.
+e.	Authorize Streamlit Community Clopud to access your GitHub account and verify your email account.
+f.	Authorize Streamilt’s access again and finish setting up your account.
+
+### Step 2: You should be in Streamlit’s portal now. It is time to start creating your app.
+a.	Switch to the tab of your GitHub account and create a new public repository to store your app code.
+b.	Under the newly created repository and within the main branch add/create a new empty file but name it streamlit_app.py. Commit the changes.
+c.	In the Streamlit portal click on Create app on the top right corner of the website.
+d.	Select the Deploy a public app from GitHub when asked.
+e.	In the Repository field select or type the name of the Repository created for your app.
+f.	Choose the main branch and select the file you just created as the Main file path.
+g.	In the App URL field, you can modify the name URL of your future app. Change it to something easy to remember.
+h.	Click the Deploy button. You will get a blank page after it finishes creating the app. Make sure that the URL has the correct name
+
+### Step 3: Edit your app to add the functionalities required.
+a.	Click the edit button (pencil icon) and wait for the GitHub Codespaces environment to be created.
+b.	Ask your preferred LLM AI to help you generate the app for streamlit and copy and paste the result under the streamlit_app.py file. You will be able to run the app as soon as it is saved.
+
+
+### Step 4: Debug
+a.	Use the Simple Browser window to test your app.
+b.	You most likely will have to install the libraries you want to use every time you open this Codespaces environment.
+
+
+### Step 5: 
+After you have successfully tested your app, add a file named “requirements.txt” to your repository. This file should contain a list of the libraries you need to install. Type each library in a separate line, and commit the file.
 
 
 # Results
 
 ### 1. The results obtained for step 1 of this lab are shown in the table below.
+
+
 
 
 ### 2. The results obtained for step 2 of this lab are shown in the table below.
@@ -59,20 +101,12 @@ Download the file named station.csv from the Canvas assignment and open the file
 
 ### 3. The results obtained for step 3 of this lab are shown in the table below.
 
-
-
-
-
-### 4. The results obtained for step 4 of this lab are shown below.
-
-
+Unfortunately, I ran out of time and did not get to this step of the lab.
 
 
 # Discussion
 
 There were no Discussion Questions in this Lab.
-
-
 
 
 
