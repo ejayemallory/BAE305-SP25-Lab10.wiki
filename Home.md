@@ -150,6 +150,113 @@ AI Questions Asked Part 2:
 
 > Code 2:
 
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.colors import ListedColormap
+
+def plot_water_quality(csv_file, characteristic_name, unit=None):
+    """
+    Accesses a CSV database, filters for a specified water quality characteristic,
+    and plots the results over time for each site.
+
+    Args:
+        csv_file (str): Path to the CSV file containing water quality data.
+        characteristic_name (str): The name of the water quality characteristic to plot.
+        unit (str, optional):  Specific unit to filter by (e.g., 'mg/L').  Defaults to None.
+    """
+
+    # Load the data from the CSV file
+    try:
+        df = pd.read_csv(csv_file)
+        print("CSV file loaded successfully.")
+    except FileNotFoundError:
+        print(f"Error: The file '{csv_file}' was not found.")
+        return
+
+    # Convert ActivityStartDate and ActivityStartTime to datetime objects
+    try:
+        df['datetime'] = pd.to_datetime(df['ActivityStartDate'] + ' ' + df['ActivityStartTime/Time'])
+        print("Datetime conversion successful.")
+    except KeyError:
+        print("Error: The CSV file does not contain the columns 'ActivityStartDate' and/or 'ActivityStartTime/Time'.")
+        return
+
+    # Filter for the desired water quality characteristic
+    df_characteristic = df[df['CharacteristicName'] == characteristic_name]
+
+    # Filter by unit if provided
+    if unit:
+        if 'ResultMeasure/MeasureUnitCode' in df_characteristic.columns:
+             df_characteristic = df_characteristic[df_characteristic['ResultMeasure/MeasureUnitCode'] == unit]
+        else:
+            print(f"Warning: 'ResultMeasure/MeasureUnitCode' column not found. Cannot filter by unit '{unit}'.")
+
+
+    # Check if ResultMeasureValue column exists
+    if 'ResultMeasureValue' not in df_characteristic.columns:
+        print("Error: The CSV file does not contain the column 'ResultMeasureValue'.")
+        return
+
+    # Extract relevant columns
+    try:
+        df_plot = df_characteristic[['OrganizationFormalName', 'datetime', 'ResultMeasureValue']].copy()
+        print("Selected columns extracted successfully.")
+    except KeyError:
+        print("Error: One or more of the required columns ('OrganizationFormalName', 'datetime', 'ResultMeasureValue') are missing.")
+        return
+
+    # Convert ResultMeasureValue to numeric
+    df_plot.loc[:, 'ResultMeasureValue'] = pd.to_numeric(df_plot['ResultMeasureValue'], errors='coerce')
+    df_plot = df_plot.dropna(subset=['ResultMeasureValue'])
+
+    # Check if there is any data after filtering
+    if len(df_plot) == 0:
+        print(f"Warning: No data found for {characteristic_name} after filtering.")
+        return
+
+    # Create pastel colormap
+    def create_pastel_cmap(n_colors, base_cmap='tab10', softness=0.7):
+        base = plt.get_cmap(base_cmap)
+        colors = [base(i) for i in np.linspace(0, 1, n_colors)]
+        pastel_colors = [(softness * np.array(c[:3]) + (1 - softness), c[3]) for c in colors]
+        return ListedColormap([(r, g, b, a) for ((r, g, b), a) in pastel_colors])
+
+    # Plotting
+    fig, ax = plt.subplots(figsize=(12, 8))
+    sites = df_plot['OrganizationFormalName'].unique()
+    cmap = create_pastel_cmap(len(sites))
+
+    for idx, site in enumerate(sites):
+        site_data = df_plot[df_plot['OrganizationFormalName'] == site].sort_values('datetime')
+        x = site_data['datetime']
+        y = site_data['ResultMeasureValue']
+        ax.plot(x, y, marker='o', linestyle='-', color=cmap(idx), label=site, alpha=0.7)
+
+    # Formatting
+    ax.xaxis.set_major_formatter(plt.matplotlib.dates.DateFormatter('%Y-%m-%d'))
+    plt.xticks(rotation=45, ha='right')
+    ax.set_xlabel('Date')
+    if unit:
+        ax.set_ylabel(f'{characteristic_name} ({unit})')
+    else:
+        ax.set_ylabel(f'{characteristic_name} (Value)')
+    ax.set_title(f'{characteristic_name} Over Time by Site')
+    ax.legend(title='Sites', bbox_to_anchor=(1.05, 1), loc='upper left')
+    plt.grid(alpha=0.3)
+    plt.tight_layout(rect=[0, 0, 0.85, 1])
+
+    plt.show()
+
+
+# Example usage:
+csv_file = 'narrowresult.csv'
+characteristic_name = 'Nickel'  # Example characteristic
+plot_water_quality(csv_file, characteristic_name)
+
+characteristic_name = 'Turbidity'
+plot_water_quality(csv_file, characteristic_name)
+
 
 
 ### 3. The results obtained for step 3 of this lab are shown in the table below.
